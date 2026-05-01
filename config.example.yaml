@@ -1,0 +1,44 @@
+llm:
+  base_url: "https://integrate.api.nvidia.com/v1"
+  model: "meta/llama-3.3-70b-instruct"
+  embedding_model: null
+  temperature: 0.2
+  max_tokens: 4096
+  timeout_seconds: 120
+  max_retries: 3
+  # Optional for research-agent stats. Leave zero if you only want token counts.
+  input_cost_per_1k_tokens: 0.0
+  output_cost_per_1k_tokens: 0.0
+
+research:
+  depth: "standard"
+  # Defaults are depth-aware when omitted:
+  # quick: 1 iteration / 5 sources / top_k 5
+  # standard: 2 iterations / 12 sources / top_k 8
+  # deep: 4 iterations / 30 sources / top_k 15
+  max_iterations: null
+  max_sources: null
+  orchestrator_steps: 8
+  time_budget_min: 20
+  citation_style: "inline"
+  source_required: false
+
+retrieval:
+  # Character budget, not word budget.
+  chunk_size: 1200
+  chunk_overlap: 150
+  top_k: null
+
+search:
+  provider: "duckduckgo"
+  max_results_per_query: 5
+  allow_domains: []
+  block_domains: []
+  user_agent: "research-agent/0.2 (+https://example.local)"
+  timeout_seconds: 30
+  max_workers: 8
+
+writer:
+  persona: "senior analyst writing for a technical executive audience"
+  tone: "formal"
+  max_report_words: 3500
